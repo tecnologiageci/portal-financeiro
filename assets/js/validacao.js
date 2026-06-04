@@ -1,5 +1,4 @@
-const WEBHOOK_URL =
-  "https://n8n.conhecimentointegrado.com.br/webhook/Portal-Financeiro";
+const WEBHOOK_URL = "/api/portal-financeiro";
 const validationStatus = document.getElementById("validation-status");
 const dataPreview = document.getElementById("data-preview");
 const retryBtn = document.getElementById("retry-btn");
@@ -100,4 +99,3 @@ retryBtn.addEventListener("click", () => {
 });
 
 sendToWebhook();
-

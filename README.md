@@ -1,37 +1,54 @@
-# Portal Financeiro - Validação de Dados
+# Portal Financeiro - Validacao de Dados
 
-Sistema de validação de dados (CPF e E-mail) com integração via webhook.
+Sistema de validacao de dados (CPF e e-mail) com backend proprio para gerar auto-login na ClientBase.
 
-## 📋 Funcionalidades
+## Funcionalidades
 
-- ✅ Formulário de validação com CPF e E-mail
-- ✅ Validação em tempo real
-- ✅ Integração com webhook
-- ✅ Redirecionamento automático após validação
-- ✅ Página de erro caso a validação falhe
-- ✅ Design responsivo e moderno
-- ✅ Elementos interativos e animações
+- Formulario de validacao com CPF e e-mail
+- Backend Node.js substituindo a automacao do n8n
+- Integracao com a API de auto-login da ClientBase
+- Redirecionamento automatico apos validacao
+- Pagina de erro caso a validacao falhe
+- Design responsivo
 
-## 🚀 Como Usar
+## Como usar
 
 1. Preencha o formulário com CPF e E-mail
 2. Clique em "Validar Dados"
-3. Aguarde a validação
-4. Será redirecionado automaticamente ou verá mensagem de erro
+3. Aguarde a validacao
+4. O backend chama a ClientBase e devolve o link de auto-login
+5. O usuario e redirecionado automaticamente
 
-## 🛠️ Tecnologias
+## Rodar localmente
 
-- HTML5
-- CSS3 (com animações e transições)
-- JavaScript (Vanilla)
-- Webhook API
+```bash
+cp .env.example .env.local
+npm install
+npm run dev
+```
 
-## 📁 Estrutura do Projeto
+Abra `http://localhost:3000`.
+
+## Variaveis de ambiente
+
+Configure em `.env.local` para testes e no Coolify para producao:
+
+```env
+CLIENTBASE_API_BASE_URL=https://api.clientbase.com.br
+CLIENTBASE_AUTO_LOGIN_PATH=/v2/portal/auto_login
+CLIENTBASE_BEARER_TOKEN=
+```
+
+O token da ClientBase existe no Hub CI como `CLIENTBASE_BEARER_TOKEN`. Nao versionar `.env.local`.
+
+## Estrutura do projeto
 
 ```
 ├── index.html          # Página principal (formulário)
 ├── validacao.html      # Página de validação
 ├── sucesso.html        # Página de erro/validação
+├── server.js           # Backend Node.js
+├── package.json        # Dependencias e scripts
 ├── assets/
 │   ├── css/
 │   │   └── styles.css  # Estilos principais
@@ -41,26 +58,35 @@ Sistema de validação de dados (CPF e E-mail) com integração via webhook.
 │   │   └── sucesso.js   # Lógica da página de sucesso
 │   └── images/
 │       └── logo.png    # Logo da empresa
-└── README.md
+├── README.md
+└── DEPLOY.md
 ```
 
-## 🌐 Deploy
+## Deploy
 
-Veja o arquivo `DEPLOY.md` para instruções detalhadas de como colocar o projeto no ar.
+Veja o arquivo `DEPLOY.md` para configurar no Coolify.
 
-Opções recomendadas:
-- Netlify
-- Vercel
-- GitHub Pages
+## API
 
-## ⚙️ Configuração
+### `POST /api/portal-financeiro`
 
-O webhook está configurado para:
+Entrada:
+
+```json
+{
+  "document": "00000000000",
+  "email": "aluno@dominio.com"
+}
 ```
-https://n8n.conhecimentointegrado.com.br/webhook/Portal-Financeiro
+
+Saida:
+
+```json
+{
+  "redirectUrl": "https://..."
+}
 ```
 
-## 📝 Licença
+## Licenca
 
 Este projeto é privado e de uso interno.
-
